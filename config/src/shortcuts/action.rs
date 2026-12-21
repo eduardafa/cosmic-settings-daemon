@@ -113,6 +113,9 @@ pub enum Action {
     /// Snap the active floating window to a region of the output
     SnapWindow(SnapPosition),
 
+    /// Resize or restore the active floating window
+    AdjustWindow(WindowAdjustment),
+
     /// Swap positions of the active window with another
     SwapWindow,
 
@@ -225,6 +228,8 @@ pub enum SnapPosition {
     TopHalf,
     /// Bottom half of the output
     BottomHalf,
+    /// Middle half of the output, full height
+    CenterHalf,
     /// Top left quarter of the output
     TopLeft,
     /// Top right quarter of the output
@@ -243,8 +248,25 @@ pub enum SnapPosition {
     LeftTwoThirds,
     /// Right two thirds of the output
     RightTwoThirds,
+    /// Middle two thirds of the output, full height
+    CenterTwoThirds,
+    /// Centered and almost as large as the output
+    AlmostMaximize,
     /// Center the window on the output, keeping its size
     Center,
+}
+
+/// A change to the active floating window's size
+#[derive(Copy, Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]
+pub enum WindowAdjustment {
+    /// Grow the window on every side
+    Larger,
+    /// Shrink the window on every side
+    Smaller,
+    /// Make the window as tall as the output, keeping its width and position
+    MaximizeHeight,
+    /// Return the window to its size and position before it was snapped or adjusted
+    Restore,
 }
 
 /// Defines the direction of an operation
