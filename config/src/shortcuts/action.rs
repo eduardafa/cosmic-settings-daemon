@@ -110,6 +110,9 @@ pub enum Action {
     /// Move a window to the given workspace
     SendToWorkspace(u8),
 
+    /// Snap the active floating window to a region of the output
+    SnapWindow(SnapPosition),
+
     /// Swap positions of the active window with another
     SwapWindow,
 
@@ -209,6 +212,39 @@ pub enum System {
     WindowSwitcherPrevious,
     /// Opens the workspace overview
     WorkspaceOverview,
+}
+
+/// A region of an output that a floating window can be snapped to
+#[derive(Copy, Clone, Debug, Deserialize, Eq, Hash, Ord, PartialEq, PartialOrd, Serialize)]
+pub enum SnapPosition {
+    /// Left half of the output
+    LeftHalf,
+    /// Right half of the output
+    RightHalf,
+    /// Top half of the output
+    TopHalf,
+    /// Bottom half of the output
+    BottomHalf,
+    /// Top left quarter of the output
+    TopLeft,
+    /// Top right quarter of the output
+    TopRight,
+    /// Bottom left quarter of the output
+    BottomLeft,
+    /// Bottom right quarter of the output
+    BottomRight,
+    /// Left third of the output
+    LeftThird,
+    /// Center third of the output
+    CenterThird,
+    /// Right third of the output
+    RightThird,
+    /// Left two thirds of the output
+    LeftTwoThirds,
+    /// Right two thirds of the output
+    RightTwoThirds,
+    /// Center the window on the output, keeping its size
+    Center,
 }
 
 /// Defines the direction of an operation
